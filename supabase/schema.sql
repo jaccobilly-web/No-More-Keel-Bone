@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS milestones (
     CHECK (status IN ('not_started', 'in_progress', 'done')),
   notes TEXT DEFAULT '',
   is_hard_deadline BOOLEAN DEFAULT FALSE,
+  drive_url TEXT DEFAULT '',
   sort_order INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -90,3 +91,13 @@ INSERT INTO proposal_sections (section_name, owner, percent_complete, self_score
   ('M&E', '', 0, NULL, 'Med', '', 11),
   ('Finances', '', 0, NULL, 'Med', '', 12),
   ('Team', '', 0, NULL, 'Med', '', 13);
+
+-- =============================================
+-- MIGRATIONS
+-- Run these if you set up the database before
+-- these columns were added to the schema above.
+-- Safe to run multiple times (uses IF NOT EXISTS).
+-- =============================================
+
+-- v2: Add drive_url column to milestones
+ALTER TABLE milestones ADD COLUMN IF NOT EXISTS drive_url TEXT DEFAULT '';

@@ -16,6 +16,7 @@ export interface Milestone {
   status: MilestoneStatus
   notes: string
   is_hard_deadline: boolean
+  drive_url: string
   sort_order: number
 }
 
@@ -31,21 +32,21 @@ export interface ProposalSection {
 }
 
 export const DEFAULT_MILESTONES: Omit<Milestone, 'id'>[] = [
-  { name: 'Name search shortlist', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 1 },
-  { name: 'Major Decisions Worksheet submitted', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 2 },
-  { name: 'CEA started', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 3 },
-  { name: 'Book alumni reviewer', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 4 },
-  { name: 'All major decisions finalised', due_date: '2026-03-25', status: 'not_started', notes: 'Must be done before Samantha meeting', is_hard_deadline: false, sort_order: 5 },
-  { name: 'Funding asks defined: Lean/Core/Ambitious', due_date: '2026-03-25', status: 'not_started', notes: 'Must be done before Samantha meeting', is_hard_deadline: false, sort_order: 6 },
-  { name: 'Samantha check-in', due_date: '2026-03-26', status: 'not_started', notes: '', is_hard_deadline: true, sort_order: 7 },
-  { name: 'Geo Assessment complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 8 },
-  { name: 'Theory of Change complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 9 },
-  { name: 'M&E Plan complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 10 },
-  { name: 'Budget complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 11 },
-  { name: 'Alumni review done', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 12 },
-  { name: 'Proposal draft complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 13 },
-  { name: 'LinkedIn updated', due_date: '2026-04-09', status: 'not_started', notes: '', is_hard_deadline: false, sort_order: 14 },
-  { name: 'Proposal submitted', due_date: '2026-04-10', status: 'not_started', notes: '', is_hard_deadline: true, sort_order: 15 },
+  { name: 'Name search shortlist', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 1 },
+  { name: 'Major Decisions Worksheet submitted', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 2 },
+  { name: 'CEA started', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 3 },
+  { name: 'Book alumni reviewer', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 4 },
+  { name: 'All major decisions finalised', due_date: '2026-03-25', status: 'not_started', notes: 'Must be done before Samantha meeting', is_hard_deadline: false, drive_url: '', sort_order: 5 },
+  { name: 'Funding asks defined: Lean/Core/Ambitious', due_date: '2026-03-25', status: 'not_started', notes: 'Must be done before Samantha meeting', is_hard_deadline: false, drive_url: '', sort_order: 6 },
+  { name: 'Samantha check-in', due_date: '2026-03-26', status: 'not_started', notes: '', is_hard_deadline: true, drive_url: '', sort_order: 7 },
+  { name: 'Geo Assessment complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 8 },
+  { name: 'Theory of Change complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 9 },
+  { name: 'M&E Plan complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 10 },
+  { name: 'Budget complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 11 },
+  { name: 'Alumni review done', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 12 },
+  { name: 'Proposal draft complete', due_date: '2026-04-07', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 13 },
+  { name: 'LinkedIn updated', due_date: '2026-04-09', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 14 },
+  { name: 'Proposal submitted', due_date: '2026-04-10', status: 'not_started', notes: '', is_hard_deadline: true, drive_url: '', sort_order: 15 },
 ]
 
 export const DEFAULT_PROPOSAL_SECTIONS: Omit<ProposalSection, 'id'>[] = [
