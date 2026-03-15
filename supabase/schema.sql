@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS proposal_sections (
   priority TEXT NOT NULL DEFAULT 'Med'
     CHECK (priority IN ('High', 'Med', 'Low')),
   help_needed TEXT DEFAULT '',
+  drive_url TEXT DEFAULT '',
   sort_order INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -101,3 +102,6 @@ INSERT INTO proposal_sections (section_name, owner, percent_complete, self_score
 
 -- v2: Add drive_url column to milestones
 ALTER TABLE milestones ADD COLUMN IF NOT EXISTS drive_url TEXT DEFAULT '';
+
+-- v3: Add drive_url column to proposal_sections
+ALTER TABLE proposal_sections ADD COLUMN IF NOT EXISTS drive_url TEXT DEFAULT '';

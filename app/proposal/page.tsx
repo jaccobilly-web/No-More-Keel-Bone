@@ -109,18 +109,20 @@ interface SectionRowProps {
 }
 
 function SectionRow({ section, index, onUpdate }: SectionRowProps) {
-  const [owner, setOwner] = useState(section.owner)
   const [helpNeeded, setHelpNeeded] = useState(section.help_needed)
   const [score, setScore] = useState<string>(section.self_score != null ? String(section.self_score) : '')
+  const [editingDriveUrl, setEditingDriveUrl] = useState(false)
+  const [localDriveUrl, setLocalDriveUrl] = useState(section.drive_url || '')
 
-  const ownerTimeout = useRef<NodeJS.Timeout | null>(null)
   const helpTimeout = useRef<NodeJS.Timeout | null>(null)
   const scoreTimeout = useRef<NodeJS.Timeout | null>(null)
+  const driveUrlInputRef = useRef<HTMLInputElement>(null)
 
   // Sync external updates
-  useEffect(() => { setOwner(section.owner) }, [section.owner])
   useEffect(() => { setHelpNeeded(section.help_needed) }, [section.help_needed])
   useEffect(() => { setScore(section.self_score != null ? String(section.self_score) : '') }, [section.self_score])
+  useEffect(() => { if (!editingDriveUrl) setLocalDriveUrl(section.drive_url || '') }, [section.drive_url, editingDriveUrl])
+  useEffect(() => { if (editingDriveUrl && driveUrlInputRef.current) driveUrlInputRef.current.focus() }, [editingDriveUrl])
 
   function debounceUpdate(
     val: string,
@@ -155,6 +157,19 @@ function SectionRow({ section, index, onUpdate }: SectionRowProps) {
     return n
   }
 
+  function handleDriveUrlBlur() {
+    setEditingDriveUrl(false)
+    const trimmed = localDriveUrl.trim()
+    if (trimmed !== (section.drive_url || '')) {
+      onUpdate(section.id, { drive_url: trimmed })
+    }
+  }
+
+  function handleDriveUrlKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() }
+    if (e.key === 'Escape') { setLocalDriveUrl(section.drive_url || ''); setEditingDriveUrl(false) }
+  }
+
   const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-gray-50'
 
   return (
@@ -171,16 +186,17 @@ function SectionRow({ section, index, onUpdate }: SectionRowProps) {
         </span>
       </td>
 
-      {/* Owner */}
-      <td className="px-2 py-2 w-32">
-        <input
-          type="text"
-          value={owner}
-          onChange={(e) => debounceUpdate(e.target.value, setOwner, ownerTimeout, 'owner')}
-          onBlur={() => flushUpdate(owner, ownerTimeout, 'owner')}
-          placeholder="—"
-          className="w-full text-sm text-gray-700 bg-transparent border border-transparent hover:border-gray-200 focus:border-indigo-300 focus:bg-white rounded px-2 py-1 placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-300 transition-all"
-        />
+      {/* Owner — dropdown */}
+      <td className="px-2 py-2 w-24">
+        <select
+          value={section.owner}
+          onChange={(e) => onUpdate(section.id, { owner: e.target.value })}
+          className="w-full text-sm text-gray-700 bg-transparent border border-transparent hover:border-gray-200 focus:border-indigo-300 focus:bg-white rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-300 transition-all cursor-pointer"
+        >
+          <option value="">—</option>
+          <option value="Paul">Paul</option>
+          <option value="Jacco">Jacco</option>
+        </select>
       </td>
 
       {/* % Complete */}
@@ -247,6 +263,63 @@ function SectionRow({ section, index, onUpdate }: SectionRowProps) {
           rows={2}
           className="w-full text-sm text-gray-600 bg-transparent border border-transparent hover:border-gray-200 focus:border-indigo-300 focus:bg-white rounded px-2 py-1 resize-none placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-300 transition-all leading-snug"
         />
+      </td>
+
+      {/* Drive URL */}
+      <td className="px-2 py-3 w-24">
+        {editingDriveUrl ? (
+          <input
+            ref={driveUrlInputRef}
+            type="url"
+            value={localDriveUrl}
+            onChange={(e) => setLocalDriveUrl(e.target.value)}
+            onBlur={handleDriveUrlBlur}
+            onKeyDown={handleDriveUrlKeyDown}
+            placeholder="Paste Drive URL..."
+            className="text-xs border border-indigo-400 rounded px-1.5 py-1 w-36 focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white text-gray-700 placeholder-gray-300"
+          />
+        ) : section.drive_url ? (
+          <div className="flex items-center gap-1">
+            <a
+              href={section.drive_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 font-medium transition-colors"
+              title={section.drive_url}
+            >
+              <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 87.3 78" fill="none">
+                <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/>
+                <path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5c-.8 1.4-1.2 2.95-1.2 4.5h27.5z" fill="#00AC47"/>
+                <path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57c.8-1.4 1.2-2.95 1.2-4.5H59.8L73.55 76.8z" fill="#EA4335"/>
+                <path d="M43.65 25L57.4 0H29.9z" fill="#00832D"/>
+                <path d="M59.8 53H87.3L73.55 76.8 59.8 53z" fill="#2684FC"/>
+                <path d="M27.5 53L13.75 76.8l13.75-23.8H59.8L46.05 29.5 43.65 25 27.5 53z" fill="#FFBA00"/>
+              </svg>
+              Drive
+            </a>
+            <button
+              onClick={() => setEditingDriveUrl(true)}
+              className="p-0.5 text-gray-300 hover:text-gray-500 rounded transition-colors"
+              title="Edit Drive link"
+            >
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => setEditingDriveUrl(true)}
+            className="flex items-center gap-1 text-xs text-gray-400 hover:text-blue-500 transition-colors whitespace-nowrap"
+            title="Add Google Drive link"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            Add link
+          </button>
+        )}
       </td>
     </tr>
   )
@@ -386,7 +459,7 @@ export default function ProposalPage() {
                 <th className="px-3 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-44">
                   Section
                 </th>
-                <th className="px-3 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-32">
+                <th className="px-3 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-24">
                   Owner
                 </th>
                 <th className="px-3 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-36">
@@ -400,6 +473,9 @@ export default function ProposalPage() {
                 </th>
                 <th className="px-3 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
                   What would help most
+                </th>
+                <th className="px-3 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide w-24">
+                  Drive
                 </th>
               </tr>
             </thead>

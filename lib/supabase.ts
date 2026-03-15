@@ -28,6 +28,7 @@ export interface ProposalSection {
   self_score: number | null
   priority: Priority
   help_needed: string
+  drive_url: string
   sort_order: number
 }
 
@@ -50,17 +51,17 @@ export const DEFAULT_MILESTONES: Omit<Milestone, 'id'>[] = [
 ]
 
 export const DEFAULT_PROPOSAL_SECTIONS: Omit<ProposalSection, 'id'>[] = [
-  { section_name: 'Cover Page', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 1 },
-  { section_name: 'Exec Summary', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 2 },
-  { section_name: 'Problem', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 3 },
-  { section_name: 'Solution', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 4 },
-  { section_name: 'Evidence', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 5 },
-  { section_name: 'Theory of Change', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 6 },
-  { section_name: 'CEA', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 7 },
-  { section_name: 'Geo Assessment', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 8 },
-  { section_name: 'One Year Plan', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 9 },
-  { section_name: 'Long-term Plan & Endgame', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 10 },
-  { section_name: 'M&E', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 11 },
-  { section_name: 'Finances', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 12 },
-  { section_name: 'Team', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', sort_order: 13 },
+  { section_name: 'Cover Page', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 1 },
+  { section_name: 'Exec Summary', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 2 },
+  { section_name: 'Problem', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 3 },
+  { section_name: 'Solution', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 4 },
+  { section_name: 'Evidence', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 5 },
+  { section_name: 'Theory of Change', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 6 },
+  { section_name: 'CEA', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 7 },
+  { section_name: 'Geo Assessment', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 8 },
+  { section_name: 'One Year Plan', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 9 },
+  { section_name: 'Long-term Plan & Endgame', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 10 },
+  { section_name: 'M&E', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 11 },
+  { section_name: 'Finances', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 12 },
+  { section_name: 'Team', owner: '', percent_complete: 0, self_score: null, priority: 'Med', help_needed: '', drive_url: '', sort_order: 13 },
 ]
