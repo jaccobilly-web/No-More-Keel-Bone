@@ -21,6 +21,21 @@ CREATE TABLE IF NOT EXISTS milestones (
 );
 
 -- =============================================
+-- TASKS TABLE
+-- =============================================
+CREATE TABLE IF NOT EXISTS tasks (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  title TEXT DEFAULT 'New Task',
+  owner TEXT DEFAULT '',
+  status TEXT DEFAULT 'not started',
+  progress INTEGER DEFAULT 0,
+  due_date DATE,
+  notes TEXT DEFAULT '',
+  drive_url TEXT DEFAULT '',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- =============================================
 -- PROPOSAL SECTIONS TABLE
 -- =============================================
 CREATE TABLE IF NOT EXISTS proposal_sections (
@@ -44,15 +59,20 @@ CREATE TABLE IF NOT EXISTS proposal_sections (
 -- =============================================
 ALTER TABLE milestones ENABLE ROW LEVEL SECURITY;
 ALTER TABLE proposal_sections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
 
 -- Allow all operations for anon (single-user tool)
 DROP POLICY IF EXISTS "Allow all for anon" ON milestones;
 DROP POLICY IF EXISTS "Allow all for anon" ON proposal_sections;
+DROP POLICY IF EXISTS "Allow all for anon" ON tasks;
 
 CREATE POLICY "Allow all for anon" ON milestones
   FOR ALL TO anon USING (true) WITH CHECK (true);
 
 CREATE POLICY "Allow all for anon" ON proposal_sections
+  FOR ALL TO anon USING (true) WITH CHECK (true);
+
+CREATE POLICY "Allow all for anon" ON tasks
   FOR ALL TO anon USING (true) WITH CHECK (true);
 
 -- =============================================

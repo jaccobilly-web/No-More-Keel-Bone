@@ -32,6 +32,20 @@ export interface ProposalSection {
   sort_order: number
 }
 
+export type TaskStatus = 'not started' | 'in progress' | 'done' | 'blocked'
+
+export interface Task {
+  id: string
+  title: string
+  owner: string
+  status: TaskStatus
+  progress: number
+  due_date: string | null
+  notes: string
+  drive_url: string
+  created_at?: string
+}
+
 export const DEFAULT_MILESTONES: Omit<Milestone, 'id'>[] = [
   { name: 'Name search shortlist', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 1 },
   { name: 'Major Decisions Worksheet submitted', due_date: '2026-03-20', status: 'not_started', notes: '', is_hard_deadline: false, drive_url: '', sort_order: 2 },
